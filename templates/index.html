@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Fake News Detector</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <!-- ================================================= -->
+    <!-- HEADER -->
+    <!-- ================================================= -->
+
+    <div class="header">
+
+        <h1>
+            Fake News Detector
+        </h1>
+
+        <p>
+            Verify news
+        </p>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- INPUT -->
+    <!-- ================================================= -->
+
+    <textarea
+        id="newsInput"
+        placeholder="Enter a news claim or paste a news article here..."
+    ></textarea>
+
+
+    <button
+        id="verifyButton"
+        onclick="checkNews()">
+
+        🔍 Verify News
+
+    </button>
+
+
+    <!-- ================================================= -->
+    <!-- LOADING -->
+    <!-- ================================================= -->
+
+    <div id="loading">
+
+        <div class="spinner"></div>
+
+        <p>
+            Searching current news sources...
+        </p>
+
+        <p class="loading-small">
+            Comparing evidence and calculating verdict
+        </p>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- ERROR -->
+    <!-- ================================================= -->
+
+    <div
+        id="errorBox"
+        class="error-box">
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- FINAL VERDICT -->
+    <!-- ================================================= -->
+
+    <div
+        id="verdictSection"
+        class="section-card verdict-card hidden">
+
+        <h2>
+            Final Verdict
+        </h2>
+
+        <div
+            id="finalVerdict"
+            class="final-verdict">
+
+        </div>
+
+        <p
+            id="verdictMessage"
+            class="verdict-message">
+
+        </p>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- EVIDENCE SCORE -->
+    <!-- ================================================= -->
+
+    <div
+        id="scoreSection"
+        class="section-card hidden">
+
+        <h2>
+            Evidence Score
+        </h2>
+
+        <div
+            id="evidenceScore"
+            class="score">
+
+            0%
+
+        </div>
+
+        <div class="progress-container">
+
+            <div
+                id="progressBar"
+                class="progress-bar">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- COUNTERS -->
+    <!-- ================================================= -->
+
+    <div
+        id="counters"
+        class="counters hidden">
+
+        <div class="counter supporting">
+
+            <div id="supportingCount">
+                0
+            </div>
+
+            <span>
+                Supporting
+            </span>
+
+        </div>
+
+
+        <div class="counter related">
+
+            <div id="relatedCount">
+                0
+            </div>
+
+            <span>
+                Related
+            </span>
+
+        </div>
+
+
+        <div class="counter unclear">
+
+            <div id="unclearCount">
+                0
+            </div>
+
+            <span>
+                Unclear
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- STATUS -->
+    <!-- ================================================= -->
+
+    <div
+        id="statusSection"
+        class="status-card hidden">
+
+        <p>
+
+            <strong>Status:</strong>
+
+            <span id="status">
+                -
+            </span>
+
+        </p>
+
+        <p>
+
+            <strong>Sources analyzed:</strong>
+
+            <span id="sourceCount">
+                0
+            </span>
+
+        </p>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- SOURCES -->
+    <!-- ================================================= -->
+
+    <div
+        id="sourcesSection"
+        class="hidden">
+
+        <h2 class="sources-title">
+            Evidence Sources
+        </h2>
+
+        <div id="sources">
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
